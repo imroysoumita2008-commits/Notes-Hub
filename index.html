@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOTES HUB</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- AUTHENTICATION PAGE -->
+    <section id="authPage" class="auth-page">
+
+        <div class="auth-box">
+
+            <h1>NOTES HUB</h1>
+            <p class="subtitle">Your thoughts, beautifully organized.</p>
+
+            <div class="auth-tabs">
+                <button id="loginTab" class="active">Login</button>
+                <button id="signupTab">Sign Up</button>
+            </div>
+
+            <form id="authForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Your name"
+                    class="signup-only hidden"
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email address"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    required
+                >
+
+                <button type="submit" id="authSubmit">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="separator">OR</div>
+
+            <button id="googleLogin" class="google-btn">
+                Continue with Google
+            </button>
+
+            <p id="authMessage"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN DASHBOARD -->
+    <section id="dashboard" class="dashboard hidden">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2>NOTES HUB</h2>
+
+            <button id="createNote">+ New Note</button>
+
+            <nav>
+                <button class="nav-item active" data-category="all">
+                    All Notes
+                </button>
+
+                <button class="nav-item" data-category="pinned">
+                    Pinned Notes
+                </button>
+            </nav>
+
+            <div class="categories">
+
+                <h3>Categories</h3>
+
+                <div id="categoryList"></div>
+
+                <button id="addCategory">+ Add Category</button>
+
+            </div>
+
+            <div class="sidebar-bottom">
+                <button id="themeToggle">Switch Theme</button>
+                <button id="logout">Logout</button>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h1>My Notes</h1>
+                    <p id="welcomeText">Welcome back!</p>
+                </div>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search your notes..."
+                >
+
+            </header>
+
+
+            <!-- NOTES LIST -->
+            <div id="notesContainer" class="notes-container">
+
+                <div class="empty-state">
+                    <h2>No notes yet</h2>
+                    <p>Create your first note to get started.</p>
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <!-- NOTE EDITOR -->
+        <section id="editorPanel" class="editor-panel hidden">
+
+            <div class="editor-header">
+
+                <button id="closeEditor">Close</button>
+
+                <button id="pinNote">Pin</button>
+
+                <button id="deleteNote">Delete</button>
+
+            </div>
+
+            <input
+                type="text"
+                id="noteTitle"
+                placeholder="Untitled note"
+            >
+
+            <select id="noteCategory">
+                <option value="General">General</option>
+            </select>
+
+            <div class="editor-toolbar">
+                <button data-command="bold"><b>B</b></button>
+                <button data-command="italic"><i>I</i></button>
+                <button data-command="underline"><u>U</u></button>
+                <button data-command="insertUnorderedList">• List</button>
+            </div>
+
+            <div
+                id="noteContent"
+                contenteditable="true"
+                data-placeholder="Start writing your thoughts..."
+            ></div>
+
+            <p id="saveStatus">Ready</p>
+
+        </section>
+
+    </section>
+
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
